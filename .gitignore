@@ -5,6 +5,8 @@ Nanndaekas Portfolio 2026 .pdf
 dist/
 optimized/
 webm-compressed/
+mp4-compatible/
+compatible-video-status.json
 webm-compression-status.json
 video-optimization-status.json
 video-optimization-manifest.json

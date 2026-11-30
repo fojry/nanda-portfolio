@@ -13,6 +13,9 @@ function walk(dir, prefix = '') {
   });
 }
 if (!fs.existsSync(mediaRoot)) throw new Error('Compressed WebM videos are missing.');
+const compatibleRoot = path.join(root, 'mp4-compatible');
+const missingCompatible = walk(mediaRoot).filter(file => !fs.existsSync(path.join(compatibleRoot, file.replace(/\.webm$/i, '.mp4'))));
+if (missingCompatible.length) throw new Error(`Compatible playback videos are not ready: ${missingCompatible.length} missing.`);
 fs.mkdirSync(output, { recursive: true });
 const manifest = Object.fromEntries(Object.entries(folders).map(([category, folder]) => [category, { category, folder, files: walk(path.join(mediaRoot, folder)) }]));
 for (const entry of Object.values(manifest)) for (const key of Object.keys(links)) {
@@ -35,17 +38,17 @@ for (const name of assets) {
     content = content.replace('Ruang%20Aman%20Bersama-complete.webm', 'Ruang%20Aman%20Bersama.webm');
   }
   if (name === 'hero-preview.js') content = content.replace('Nais%20Pictures%20Showreel%202025-compatible.webm', 'Nais%20Pictures%20Showreel%202025.webm');
-  if (name === 'modal-video.js') content = content.replace("!preferWebm && sourceUrl.pathname.includes('/projects/')", 'false');
   fs.writeFileSync(path.join(output, name), content);
 }
-function copyTree(dir, rel = '', filter = () => true) {
+function copyTree(dir, rel = '', filter = () => true, namespace = 'projects') {
   if (!fs.existsSync(dir)) return;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const f = path.join(dir, e.name), r = path.join(rel, e.name);
-    if (e.isDirectory()) copyTree(f, r, filter);
-    else if (filter(f)) { const target = path.join(output, 'projects', r); fs.mkdirSync(path.dirname(target), { recursive: true }); fs.copyFileSync(f, target); }
+    if (e.isDirectory()) copyTree(f, r, filter, namespace);
+    else if (filter(f)) { const target = path.join(output, namespace, r); fs.mkdirSync(path.dirname(target), { recursive: true }); fs.copyFileSync(f, target); }
   }
 }
 copyTree(path.join(root, 'projects'), '', p => /\.jpg$/i.test(p));
 copyTree(mediaRoot, '', p => /\.webm$/i.test(p));
+copyTree(path.join(root, 'mp4-compatible'), '', p => /\.mp4$/i.test(p), 'playback');
 console.log('Static site prepared with compressed WebM videos.');
