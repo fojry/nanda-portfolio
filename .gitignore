@@ -2,3 +2,17 @@ node_modules/
 .vercel/
 *.log
 Nanndaekas Portfolio 2026 .pdf
+dist/
+optimized/
+video-optimization-status.json
+video-optimization-manifest.json
+.env
+.env.*
+!.env.example
+playback/
+projects/**/*.mp4
+projects/**/*.webm
+projects/**/*.mov
+projects/**/*.partial
+projects/**/*.unverified-*
+webm-conversion-*.json

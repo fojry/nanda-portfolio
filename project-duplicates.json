@@ -1,0 +1,77 @@
+{
+  "algorithm": "sha256-original-mp4",
+  "originalCount": 78,
+  "uniqueCount": 64,
+  "duplicates": [
+    {
+      "exclude": "dokumentasi event/moedamoedi - Copy/After Movie Economi Project 2023.mp4",
+      "keep": "dokumentasi event/moedamoedi/After Movie Economi Project 2023.mp4",
+      "sha256": "3fe66b576149638df06e14c4ff63a57804711170a765c4c6d6ccc014857f40bf"
+    },
+    {
+      "exclude": "dokumentasi event/moedamoedi - Copy/after movie_1.mp4",
+      "keep": "dokumentasi event/moedamoedi/after movie_1.mp4",
+      "sha256": "ca797b651653bf235bffd5174ab2f7d325b880318fb9d9a25618a0008f906926"
+    },
+    {
+      "exclude": "dokumentasi event/moedamoedi - Copy/after movie_2.mp4",
+      "keep": "dokumentasi event/moedamoedi/after movie_2.mp4",
+      "sha256": "47c42cc3245ae2f74e725331b67a303eaaa3a9f76fa6310e716b595ba79dfcc6"
+    },
+    {
+      "exclude": "dokumentasi event/moedamoedi - Copy/Artfest by moedamoedi.mp4",
+      "keep": "dokumentasi event/moedamoedi/Artfest by moedamoedi.mp4",
+      "sha256": "0abd2b6ffe7665c84f95b9e951ad9e9ff61f4b5fc3a61385d44fd08ddae6f59e"
+    },
+    {
+      "exclude": "dokumentasi event/opening telcomnica voice - Copy.mp4",
+      "keep": "dokumentasi event/opening telcomnica voice.mp4",
+      "sha256": "be7bb34f19ffb9504c6bbfd5918052e8deeb7719c8115d2d9cdf8d122c935011"
+    },
+    {
+      "exclude": "dokumentasi event/pameran buka ruang - Copy/bu linda.mp4",
+      "keep": "dokumentasi event/pameran buka ruang/bu linda.mp4",
+      "sha256": "d6822286860fd41d292b38aaa931a321d9c9bf0d4aff0a22728db2d8ba2e6e42"
+    },
+    {
+      "exclude": "dokumentasi event/pameran buka ruang - Copy/opening_1.mp4",
+      "keep": "dokumentasi event/pameran buka ruang/opening_1.mp4",
+      "sha256": "6551dbb21eec85a0953bb6ef606dcab57f5a85f8292132511c6d0854dc16280d"
+    },
+    {
+      "exclude": "dokumentasi event/pengmas nanas pine final - Copy.mp4",
+      "keep": "dokumentasi event/pengmas nanas pine final.mp4",
+      "sha256": "2e055bffae547d65552b1e7f91a6e14256a5e2cf1e541d45cb20681a6804e849"
+    },
+    {
+      "exclude": "dokumentasi event/re karya 2023 - Copy/INTERVIEW MBAH TITUT FINALL.mp4",
+      "keep": "dokumentasi event/re karya 2023/INTERVIEW MBAH TITUT FINALL.mp4",
+      "sha256": "e390cb679b8bf309f732f7298077b1b54d66de3cc5ac4993b8a8326f82567d5c"
+    },
+    {
+      "exclude": "dokumentasi event/re karya 2023 - Copy/Recap Day 1.mp4",
+      "keep": "dokumentasi event/re karya 2023/Recap Day 1.mp4",
+      "sha256": "74b8e6cba6bd2c7a249548752ff35b4bf813aa2f30f3c5857394087aeb88295b"
+    },
+    {
+      "exclude": "dokumentasi event/re karya 2023 - Copy/Recap Day 2.mp4",
+      "keep": "dokumentasi event/re karya 2023/Recap Day 2.mp4",
+      "sha256": "ccc1d4565fae74c16f567c91d30e29ea7962b79174763f9cda8e9ca86d33128d"
+    },
+    {
+      "exclude": "dokumentasi event/re karya 2023 - Copy/Recap Day 3.mp4",
+      "keep": "dokumentasi event/re karya 2023/Recap Day 3.mp4",
+      "sha256": "7a4a4f6dd0fee37b69cab45711dd6b90c407ba8797d836c1c48be89d88111736"
+    },
+    {
+      "exclude": "dokumentasi event/sekapur sirih - Copy/D DAY_1.mp4",
+      "keep": "dokumentasi event/sekapur sirih/D DAY_1.mp4",
+      "sha256": "dec5d5a81104708f820dfe79014fde92f3ebdd4238eedaa46c98c8b186eb6233"
+    },
+    {
+      "exclude": "dokumentasi event/workshop infinix ramdhan 2025 - Copy/video recap.mp4",
+      "keep": "dokumentasi event/workshop infinix ramdhan 2025/video recap.mp4",
+      "sha256": "af8965a678387f6c7c8fdfe61eeb4b331485c514420cc4411bcd60c171a71a05"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progres Konversi WebM</title>
+<style>
+body{margin:0;background:#071329;color:#eef4ff;font:16px system-ui;min-height:100vh;display:grid;place-items:center}main{width:min(620px,85vw);padding:32px;background:#122440;border-radius:20px}h1{font-size:25px}#percent{font-size:64px;font-weight:750;margin:20px 0}progress{width:100%;height:24px;accent-color:#ffda32}p{line-height:1.6;overflow-wrap:anywhere}.muted{color:#aebed4;font-size:14px}#error{color:#ffd883}
+</style>
+<main>
+<h1>Konversi video ke WebM</h1>
+<div id="percent">—</div>
+<progress id="bar" value="0" max="100" aria-label="Persentase video selesai"></progress>
+<p id="count" aria-live="polite">Memuat progres…</p>
+<p id="current"></p>
+<p id="error" role="status"></p>
+<p class="muted">Persentase berdasarkan jumlah video yang selesai dan lolos pemeriksaan, bukan estimasi waktu. Video yang sedang diproses baru dihitung setelah selesai.</p>
+<p class="muted" id="updated">Diperbarui otomatis setiap 3 detik.</p>
+</main>
+<script>
+const el = id => document.getElementById(id);
+async function update() {
+  try {
+    const response = await fetch('webm-conversion-status.json?t=' + Date.now(), {cache:'no-store'});
+    if (!response.ok) throw new Error('Status belum tersedia');
+    const state = await response.json();
+    const percent = state.total ? state.done / state.total * 100 : 0;
+    el('percent').textContent = percent.toLocaleString('id-ID', {maximumFractionDigits:1}) + '%';
+    el('bar').value = percent;
+    el('count').textContent = `${state.done} dari ${state.total} video selesai dan diperiksa.`;
+    el('current').textContent = state.running ? 'Sedang diproses: ' + (state.current || 'Menyiapkan…').split(/[\\/]/).pop() : (state.done === state.total ? 'Semua video selesai!' : 'Proses berakhir.');
+    el('error').textContent = state.failed.length ? `${state.failed.length} video gagal: ${state.failed.map(item => item.file.split(/[\\/]/).pop()).join(', ')}` : '';
+    el('updated').textContent = 'Status dibaca: ' + new Date().toLocaleTimeString('id-ID') + ' · Otomatis setiap 3 detik. Biarkan komputer tetap menyala.';
+  } catch (error) { el('error').textContent = 'Status tidak dapat dibaca. Pastikan server localhost masih berjalan. Mencoba lagi…'; }
+  setTimeout(update, 3000);
+}
+update();
+</script>
+</html>

@@ -29,9 +29,9 @@
           <h1>Creative<br /><em>stories</em><br />in motion.</h1>
           <p class="hero-note">A visual portfolio by<br />Nanda Eka Saputra</p>
         </div>
-        <div class="hero-art art art-hero" aria-label="Placeholder artwork: warm concert crowd">
-          <span class="asset-note">IMAGE PLACEHOLDER</span>
-          <div class="scribble">PLAY<br /><b class="play-mark" aria-hidden="true"></b></div>
+        <div class="hero-art art art-hero hero-video-preview" role="button" tabindex="0" aria-label="Putar preview project pilihan">
+          <span class="asset-note">SELECTED VIDEO PREVIEW</span>
+          <div class="scribble"><span class="hero-preview-title">PLAY</span><br /><b class="play-mark" aria-hidden="true"></b></div>
           <div class="hero-stamp">VIDEOGRAPHER<br />VIDEO EDITOR<br />CONTENT CREATOR</div>
         </div>
         <div class="hero-footer"><span>01 / 07</span><span>Scroll to explore v</span><span>Purwokerto, ID</span></div>
@@ -59,24 +59,49 @@
       <section id="work" class="work section-pad blue-section">
         <div class="work-head"><div><div class="section-kicker">03 — SELECTED WORK</div><h2>Featured<br /><em>projects</em></h2></div><p class="work-intro">A collection of moving images, identity systems, and stories made for people, brands, and communities.</p></div>
         <div class="filter-row" role="group" aria-label="Filter portfolio">
-          <button class="filter active" data-filter="all">All work</button><button class="filter" data-filter="campaign">Campaign</button><button class="filter" data-filter="event">Event</button><button class="filter" data-filter="social">Social</button>
+          <button class="filter active" data-filter="all">All work</button><button class="filter" data-filter="company-profile">Company Profile</button><button class="filter" data-filter="event-documentation">Event Documentation</button><button class="filter" data-filter="instagram-content">Social Media Content</button><button class="filter" data-filter="short-film">Short Film</button>
         </div>
         <div class="project-grid">
           <article class="project-card project-large" data-category="campaign" data-title="Ruang Aman Bersama" data-type="Campaign Video">
-          <button class="project-visual visual-red" type="button"><span class="asset-note">VIDEO PLACEHOLDER</span><strong>RUANG<br />AMAN<br /><i>BERSAMA</i></strong><span class="card-arrow">-&gt;</span></button>
+          <button class="project-visual project-video-visual" type="button" style="background-image:url('projects/Ruang%20Aman%20Bersama.jpg');background-size:cover;background-position:center" data-thumbnail-ready="true" aria-label="Ruang Aman Bersama"><video class="slot-video" style="display:none" muted playsinline preload="none"><source data-src="projects/Ruang%20Aman%20Bersama.mp4" type="video/mp4"></video><span class="slot-plus" aria-hidden="true">+</span><strong>RUANG<br />AMAN<br /><i>BERSAMA</i></strong><span class="slot-hint">CAMPAIGN VIDEO</span></button>
             <div class="project-info"><span>01 / CAMPAIGN VIDEO</span><h3>Ruang Aman Bersama</h3><p>Heartcorner Collective Purwokerto · Director &amp; Video Editor</p></div>
           </article>
-          <article class="project-card" data-category="event" data-title="Opera Rakjat" data-type="Event Documentation">
+          <article class="project-card" data-category="event-documentation" data-title="Opera Rakjat" data-type="Event Documentation">
           <button class="project-visual visual-yellow" type="button"><span class="asset-note">PHOTO PLACEHOLDER</span><strong>OPERA<br />RAKJAT</strong><span class="card-arrow">-&gt;</span></button>
-            <div class="project-info"><span>02 / EVENT</span><h3>Opera Rakjat</h3><p>Festival documentation · 2024</p></div>
+            <div class="project-info"><span>02 / EVENT DOCUMENTATION</span><h3>Opera Rakjat</h3><p>Festival documentation · 2024</p></div>
           </article>
-          <article class="project-card" data-category="social" data-title="Post Human" data-type="Social Content">
+          <article class="project-card" data-category="instagram-content" data-title="Post Human" data-type="Instagram Content">
           <button class="project-visual visual-lime" type="button"><span class="asset-note">IMAGE PLACEHOLDER</span><strong>POST<br />HUMAN</strong><span class="card-arrow">-&gt;</span></button>
-            <div class="project-info"><span>03 / SOCIAL</span><h3>Post Human</h3><p>International Poster Exhibition · Media Coordinator</p></div>
+            <div class="project-info"><span>03 / INSTAGRAM CONTENT</span><h3>Post Human</h3><p>International Poster Exhibition · Media Coordinator</p></div>
           </article>
           <article class="project-card project-wide" data-category="social" data-title="Senyap" data-type="Short Film">
           <button class="project-visual visual-black" type="button"><span class="asset-note">VIDEO PLACEHOLDER</span><strong>SENYAP<span>_</span></strong><span class="card-arrow">-&gt;</span></button>
             <div class="project-info"><span>04 / SHORT FILM</span><h3>Senyap</h3><p>Visual study in silence, space, and gesture.</p></div>
+          </article>
+          <!-- Project slot: duplicate this card when you are ready to add another project. -->
+          <article class="project-card company-video" data-category="company-profile" data-title="4.15 Organizer Profile Video" data-type="Company Profile">
+            <button class="project-visual" type="button" aria-label="4.15 Organizer Profile Video">
+              <video class="slot-video lazy-video" muted playsinline preload="none" aria-label="4.15 Organizer Profile Video">
+                <source data-src="projects/company%20profile/4.15%20Organizer%20Profile%20Video.webm" type="video/webm">
+              </video>
+              <strong>4.15<br><i>ORGANIZER</i></strong>
+              <span class="card-arrow">-&gt;</span>
+            </button>
+            <div class="project-info"><span>05 / COMPANY PROFILE</span><h3>4.15 Organizer Profile Video</h3><p>Company Profile · Organizer</p></div>
+          </article>
+          <article class="project-card project-slot" data-category="company-profile" data-title="Desain Skena Visual" data-type="Company Profile">
+            <button class="project-visual" type="button" aria-label="Desain Skena Visual">
+              <video class="slot-video lazy-video" muted playsinline preload="none" aria-label="Desain Skena Visual"><source data-src="projects/company%20profile/Desain%20Skena%20Visual.webm" type="video/webm"></video>
+              <span class="slot-plus" aria-hidden="true">+</span><strong>DESAIN<br><i>SKENA</i></strong><span class="slot-hint">COMPANY PROFILE<br>VIDEO</span>
+            </button>
+            <div class="project-info"><span>06 / COMPANY PROFILE</span><h3>Desain Skena Visual</h3><p>Company Profile · Visual Design</p></div>
+          </article>
+          <article class="project-card project-slot" data-category="company-profile" data-title="Toko Semangat Baru" data-type="Company Profile">
+            <button class="project-visual" type="button" aria-label="Toko Semangat Baru">
+              <video class="slot-video lazy-video" muted playsinline preload="none" aria-label="Toko Semangat Baru"><source data-src="projects/company%20profile/Toko%20Semangat%20Baru.webm" type="video/webm"></video>
+              <span class="slot-plus" aria-hidden="true">+</span><strong>TOKO<br><i>SEMANGAT</i></strong><span class="slot-hint">COMPANY PROFILE<br>VIDEO</span>
+            </button>
+            <div class="project-info"><span>07 / COMPANY PROFILE</span><h3>Toko Semangat Baru</h3><p>Company Profile · Brand Story</p></div>
           </article>
         </div>
       </section>
@@ -89,7 +114,111 @@
       <section id="contact" class="contact section-pad orange-section"><div class="section-kicker">05 - LET'S TALK</div><div class="contact-grid"><h2>Have a story<br />worth <em>moving?</em></h2><div><p>Available for creative collaborations, event documentation, campaign videos, and content systems.</p><a class="contact-email" href="mailto:nanndaekas.work@gmail.com">nanndaekas.work@gmail.com <span>-&gt;</span></a><div class="social-links" aria-label="Social media Nanda Eka Saputra"><a href="https://www.behance.net/nandaekasaputra1" target="_blank" rel="noreferrer"><span>Behance</span><b>-&gt;</b></a><a href="https://www.linkedin.com/in/nandaekasaputra-here/" target="_blank" rel="noreferrer"><span>LinkedIn</span><b>-&gt;</b></a><a href="https://www.instagram.com/nanndaekas/" target="_blank" rel="noreferrer"><span>Instagram</span><b>-&gt;</b></a></div><p class="contact-location">Purbalingga / Purwokerto<br />Central Java, Indonesia</p></div></div><div class="contact-footer"><span>NANDA EKA SAPUTRA</span><span>THANK YOU FOR WATCHING</span><span>(c) <span id="year"></span></span></div></section>
     </main>
 
-    <dialog class="project-modal"><button class="modal-close" aria-label="Tutup">x</button><div class="modal-art"></div><div class="modal-copy"><span class="modal-type"></span><h2 class="modal-title"></h2><p>Project preview placeholder. Ganti area visual ini dengan still image atau video asli saat aset tersedia.</p><a class="text-link" href="#contact">Discuss a project <span>-&gt;</span></a></div></dialog>
+    <dialog class="project-modal"><button class="modal-close" aria-label="Tutup">x</button><div class="modal-art"><video class="modal-video" controls controlslist="nodownload" playsinline preload="metadata"></video></div><div class="modal-copy"><span class="modal-type"></span><h2 class="modal-title"></h2><p class="modal-description">Project preview placeholder. Ganti area visual ini dengan still image atau video asli saat aset tersedia.</p><a class="text-link" href="#contact">Discuss a project <span>-&gt;</span></a></div></dialog>
+    <style>
+      .project-slot .project-visual{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.7);color:#fff;transition:background .25s,transform .25s}
+      .project-slot .project-visual:hover{background:rgba(255,214,50,.18);transform:translateY(-4px)}
+      .slot-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;filter:saturate(.8);z-index:0}
+      .project-slot .project-visual strong{top:50%;bottom:auto;transform:translateY(-50%);left:10%;font-size:clamp(34px,5vw,76px)}
+      .project-slot .project-visual strong i{color:var(--yellow);font-style:normal}
+      .slot-plus{position:absolute;right:24px;top:17px;font-size:32px;font-weight:300;line-height:1}
+      .slot-hint{position:absolute;right:7%;bottom:8%;font:9px 'DM Mono',monospace;line-height:1.4;text-align:right;color:rgba(255,255,255,.75)}
+      .project-video-visual{background:var(--blue);}
+      .project-video-visual::after{content:'';position:absolute;inset:0;background:rgba(0,58,190,.34);z-index:1;pointer-events:none;}
+      .project-video-visual strong{top:50%;bottom:auto;transform:translateY(-50%);left:10%;font-size:clamp(28px,4vw,64px);max-width:72%;text-transform:uppercase;color:#fff;}
+      .project-video-visual strong,.project-video-visual .slot-plus,.project-video-visual .slot-hint{z-index:2;}
+      .project-visual strong.thumbnail-duotone-title{color:#fff;line-height:.95;}
+      .project-visual strong.thumbnail-duotone-title i{color:var(--yellow);font-style:normal;}
+      .project-card[data-category="company-profile"] .project-visual::after{content:'';position:absolute;inset:0;background:rgba(0,58,190,.34);z-index:1;pointer-events:none;}
+      .project-card[data-category="company-profile"] .project-visual strong,.project-card[data-category="company-profile"] .project-visual .slot-plus,.project-card[data-category="company-profile"] .project-visual .slot-hint,.project-card[data-category="company-profile"] .project-visual .card-arrow{z-index:2;}
+      .hero-video-preview{cursor:pointer;transition:transform .3s ease;}
+      .hero-video-preview::before{display:none;}
+      .hero-video-preview:hover{transform:scale(1.01);}
+      .hero-live-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.78;filter:saturate(.9);}
+      .hero-video-preview::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(5,24,67,.2),rgba(5,24,67,.48));z-index:1;pointer-events:none;}
+      .hero-video-preview .scribble{z-index:2;}
+      .view-more-wrap{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:42px;font:12px 'DM Mono',monospace;}
+      .view-more-wrap[hidden]{display:none;}
+      .view-more-button:disabled{opacity:.4;cursor:default;pointer-events:none;}
+      .full-projects-view .hero,.full-projects-view .about,.full-projects-view .process,.full-projects-view .contact{display:none;}
+      .full-projects-view .site-header{display:none;}
+      body:not(.full-projects-view) .filter-row{display:none;}
+      .work-head{align-items:flex-end;}
+      .work-head>div,.work-intro{min-width:0;}
+      .work h2{line-height:1;}
+      body:not(.full-projects-view) .project-grid{margin-top:clamp(44px,6vw,80px);}
+      .full-projects-view .work{padding-top:42px;}
+      .project-grid{scroll-margin-top:100px;}
+      .page-enter body{opacity:0;}
+      .page-enter.page-ready body{opacity:1;transition:opacity .42s ease-out;}
+      .project-grid.filter-changing{animation:gridFilterIn .42s cubic-bezier(.22,.61,.36,1) both;}
+      @keyframes gridFilterIn{from{opacity:.35;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+      .view-more-button{border:1px solid rgba(255,255,255,.75);border-radius:100px;background:transparent;color:#fff;padding:13px 24px;font:11px 'DM Mono',monospace;letter-spacing:.04em;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease;}
+      .view-more-button:hover{background:var(--yellow);color:var(--ink);transform:translateY(-2px);}
+      .project-collection-modal{width:min(1440px,98vw);height:min(94vh,980px);padding:0;border:0;background:var(--blue);box-shadow:0 24px 100px rgba(0,0,0,.6);overflow:hidden;}
+      .project-collection-modal::backdrop{background:rgba(3,12,28,.78);backdrop-filter:blur(5px);}
+      .project-collection-modal iframe{display:block;width:100%;height:100%;border:0;background:var(--blue);}
+      .project-collection-modal[open]{animation:collectionPopIn .42s cubic-bezier(.22,.61,.36,1) both;}
+      .project-collection-modal[open] iframe{animation:collectionContentIn .6s .08s ease-out both;}
+      @keyframes collectionPopIn{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+      @keyframes collectionContentIn{from{opacity:0;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+      .collection-close{position:absolute;right:16px;top:10px;z-index:3;width:38px;height:38px;border:1px solid rgba(255,255,255,.7);border-radius:50%;background:rgba(7,19,41,.75);color:#fff;font-size:28px;line-height:1;cursor:pointer;}
+      .collection-close:hover{background:var(--yellow);color:var(--ink);}
+      body.collection-is-open{overflow:hidden;}
+      .collection-tabs-panel{width:min(1440px,96vw);height:94dvh;max-height:94dvh;overflow:auto;color:#fff;background:var(--blue);overscroll-behavior:contain;}
+      .collection-topbar{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 4%;background:var(--blue);border-bottom:1px solid #ffffff35;font:11px 'DM Mono',monospace;}
+      .collection-back{padding:10px 16px;border:1px solid #ffffff50;border-radius:30px;background:transparent;color:#fff;font-size:12px;}
+      .collection-back:hover{background:var(--yellow);color:var(--ink);}
+      .collection-body{padding:40px 4% 60px;}
+      .collection-heading h2{font-size:clamp(48px,7vw,100px);line-height:1;letter-spacing:-.08em;margin:14px 0 20px;font-weight:700;}
+      .collection-heading h2 em{color:var(--yellow);font-style:normal;}
+      .collection-heading p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.8);margin:0;}
+      .collection-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0;}
+      .collection-tabs [role=tab]{padding:10px 16px;border-radius:100px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:11px;transition:background .18s,color .18s;}
+      .collection-tabs [aria-selected=true]{background:var(--yellow);border-color:var(--yellow);color:var(--ink);}
+      .collection-tabs [role=tab]:focus-visible,.collection-back:focus-visible{outline:2px solid var(--yellow);outline-offset:4px;}
+      body .collection-tabs-panel .project-grid{margin-top:0;gap:36px 24px;}
+      .collection-tabs-panel .project-card{min-width:0;}
+      .collection-tabs-panel .project-info h3{font-size:20px;overflow-wrap:anywhere;}
+      @media(max-width:760px){.collection-tabs-panel{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;}.collection-topbar{padding:14px 20px;}.collection-topbar>span{font-size:9px;}.collection-body{padding:28px 20px 40px;}.collection-tabs{flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 12px;}.collection-tabs [role=tab]{white-space:nowrap;flex-shrink:0;}.collection-tabs-panel .project-visual{height:auto;min-height:0;aspect-ratio:16/10;}}
+      .motion-ready .motion-reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);}
+      .motion-ready .motion-reveal.is-visible{opacity:1;transform:translateY(0);}
+      .motion-ready .project-card.motion-reveal{transition:opacity .65s cubic-bezier(.22,.61,.36,1),transform .65s cubic-bezier(.22,.61,.36,1),box-shadow .28s ease;}
+      .project-card:hover .project-visual{transform:translateY(-5px) scale(1.01);}
+      .project-visual{transition:transform .35s cubic-bezier(.22,.61,.36,1),filter .35s ease;}
+      .project-card:hover .project-visual::after{background:rgba(0,58,190,.48);}
+      .filter{transition:transform .2s ease,background .2s ease,color .2s ease;}
+      .filter:hover{transform:translateY(-2px);}
+      .hero-video-preview{animation:heroFloat 7s ease-in-out infinite;}
+      @keyframes heroFloat{50%{transform:translateY(-8px)}}
+      @media(prefers-reduced-motion:reduce){.motion-ready .motion-reveal,.motion-ready .motion-reveal.is-visible,.project-visual,.filter,.hero-video-preview{animation:none;transition:none;transform:none;}}
+      .modal-video{display:none;width:100%;height:100%;object-fit:contain;background:#101114}
+      .modal-video.is-visible{display:block}
+      .project-modal{max-width:820px}
+      .project-modal{background:#101114;color:#fff}
+      .modal-copy{padding:20px 30px 16px;background:#101114;color:#fff}
+      .modal-title{font-size:38px;margin:6px 0 8px}
+      .modal-copy p{margin:0;line-height:1.35}
+      .modal-copy .text-link{margin-top:16px}
+      .modal-close{color:#fff}
+      .modal-type{color:var(--yellow)}
+      @media(min-width:761px){
+        .project-grid{grid-template-columns:repeat(2,1fr)}
+        .project-large,.project-wide{grid-row:auto;grid-column:auto}
+        .project-grid .project-visual,.project-grid .project-large .project-visual,.project-grid .project-wide .project-visual{height:350px}
+      }
+    </style>
     <script src="script.js"></script>
+    <script src="lazyload.js"></script>
+    <script src="modal-video.js"></script>
+    <script src="thumbnail-titles.js"></script>
+    <script src="project-links.js"></script>
+    <script src="event-projects.js"></script>
+    <script src="drone-projects.js"></script>
+    <script src="instagram-projects.js"></script>
+    <script src="short-film-projects.js"></script>
+    <script src="hero-preview.js"></script>
+    <script src="motion.js"></script>
+    <script src="view-more.js"></script>
   </body>
 </html>
