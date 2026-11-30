@@ -66,6 +66,12 @@ document.querySelector('.project-grid').addEventListener('click', event => {
   if (visual.matches('a[href]')) return; // External projects use native links.
   const card = visual.closest('.project-card');
   const source = card.querySelector('video source');
+  if (card.dataset.title === 'Ruang Aman Bersama') {
+    window.openProjectPreview({ title: card.dataset.title, type: card.dataset.type,
+      src: source.dataset.src || source.getAttribute('src'), preferWebm: true,
+      fallbackSrc: 'playback/Ruang%20Aman%20Bersama.mp4' });
+    return;
+  }
   window.openProjectPreview({
     title: card.dataset.title,
     type: card.dataset.type,

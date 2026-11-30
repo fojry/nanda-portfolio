@@ -4,6 +4,8 @@ node_modules/
 Nanndaekas Portfolio 2026 .pdf
 dist/
 optimized/
+webm-compressed/
+webm-compression-status.json
 video-optimization-status.json
 video-optimization-manifest.json
 .env
