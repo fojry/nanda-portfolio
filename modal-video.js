@@ -31,11 +31,10 @@ window.openProjectPreview = ({ title, type, src, preferWebm = false, fallbackSrc
 
   const sourceUrl = new URL(src, document.baseURI);
   const localBuild = sourceUrl.pathname.includes('/dist/projects/') && ['localhost', '127.0.0.1'].includes(location.hostname);
-  const preferred = localBuild || (!preferWebm && sourceUrl.pathname.includes('/projects/'))
+  const preferred = sourceUrl.href;
+  alternateModalSource = fallbackSrc || (sourceUrl.pathname.includes('/projects/')
     ? sourceUrl.href.replace(localBuild ? '/dist/projects/' : '/projects/', '/playback/').replace(/\.(mp4|mov|m4v|webm)(?=[?#]|$)/i, '.mp4')
-    : src;
-  if (preferred !== src) alternateModalSource = src.replace(/\.webm(?=[?#]|$)/i, '.mp4');
-  if (fallbackSrc && preferred === src) alternateModalSource = fallbackSrc;
+    : '');
   projectModalVideo.muted = false;
   projectModalVideo.defaultMuted = false;
   projectModalVideo.removeAttribute('muted');
