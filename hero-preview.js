@@ -14,24 +14,37 @@ if (heroPreview) {
   liveVideo.poster = 'projects/Nais%20Pictures%20Showreel%202025.jpg';
   liveVideo.muted = true;
   liveVideo.defaultMuted = true;
-  liveVideo.autoplay = true;
   liveVideo.loop = true;
   liveVideo.playsInline = true;
-  liveVideo.setAttribute('autoplay', '');
   liveVideo.setAttribute('muted', '');
   liveVideo.setAttribute('playsinline', '');
   liveVideo.preload = 'metadata';
   liveVideo.setAttribute('aria-hidden', 'true');
   heroPreview.prepend(liveVideo);
+  let heroVisible = !('IntersectionObserver' in window);
+  let previewOpen = false;
+  const updateHeroPlayback = () => {
+    if (!heroVisible || previewOpen || document.hidden) liveVideo.pause();
+    else if (liveVideo.src) liveVideo.play().catch(() => {});
+  };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      heroVisible = entries[0].isIntersecting;
+      updateHeroPlayback();
+    }).observe(heroPreview);
+  }
+  document.addEventListener('projectpreviewopen', () => { previewOpen = true; updateHeroPlayback(); });
+  document.addEventListener('projectpreviewclose', () => { previewOpen = false; updateHeroPlayback(); });
+  document.addEventListener('visibilitychange', updateHeroPlayback);
   liveVideo.addEventListener('error', () => {
     if (/\.webm$/i.test(liveVideo.src) && liveVideo.dataset.originalFallback !== 'true') {
       liveVideo.dataset.originalFallback = 'true';
       liveVideo.src = previews[activePreview].fallbackSrc || liveVideo.src.replace('/projects/', '/playback/').replace(/\.webm$/i, '.mp4');
       liveVideo.load();
-      liveVideo.play().catch(() => {});
+      updateHeroPlayback();
     }
   });
-  liveVideo.addEventListener('canplay', () => liveVideo.play().catch(() => {}));
+  liveVideo.addEventListener('canplay', updateHeroPlayback);
 
   const setPreview = index => {
     activePreview = index;
@@ -39,7 +52,7 @@ if (heroPreview) {
     liveVideo.removeAttribute('data-original-fallback');
     liveVideo.src = item.src;
     liveVideo.load();
-    liveVideo.play().catch(() => {});
+    updateHeroPlayback();
     heroPreviewTitle.textContent = item.title.toUpperCase();
   };
 

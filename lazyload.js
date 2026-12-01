@@ -33,6 +33,8 @@ new MutationObserver(mutations => {
 }).observe(document.body, { childList: true, subtree: true });
 
 const loadVideo = video => {
+  // Cards with an existing image do not need to download video frames.
+  if (video.closest('.project-visual')?.dataset.thumbnailReady === 'true') return;
   setVideoPoster(video);
   video.querySelectorAll('source[data-src]').forEach(source => {
     source.src = source.dataset.src;

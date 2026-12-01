@@ -26,6 +26,7 @@ window.openProjectPreview = ({ title, type, src, preferWebm = false, fallbackSrc
   alternateModalSource = '';
 
   if (!projectModal.open) projectModal.showModal();
+  document.dispatchEvent(new Event('projectpreviewopen'));
   if (!src) return;
 
   const sourceUrl = new URL(src, document.baseURI);
@@ -88,4 +89,5 @@ projectModal.addEventListener('close', () => {
   projectModalVideo.removeAttribute('src');
   projectModalVideo.load();
   projectModalVideo.classList.remove('is-visible');
+  document.dispatchEvent(new Event('projectpreviewclose'));
 });
