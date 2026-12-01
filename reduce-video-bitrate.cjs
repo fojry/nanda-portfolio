@@ -20,17 +20,21 @@ function audioHash(file) {
   if (r.status !== 0) throw new Error(r.stderr || 'Audio verification failed');
   return r.stdout.trim();
 }
-const files = walk(inputDir);
+const files = walk(inputDir).sort((a, b) => Number(!a.startsWith('dokumentasi event' + path.sep)) - Number(!b.startsWith('dokumentasi event' + path.sep)));
 const state = { running: true, total: files.length, completed: 0, failed: [], current: null };
 const save = () => fs.writeFileSync(statusPath, JSON.stringify(state, null, 2));
 save();
 for (const rel of files) {
   state.current = rel; save();
   try {
-    const source = path.join(inputDir, rel), output = path.join(outputDir, rel), temp = output + '.partial';
+    const source = path.join(inputDir, rel), output = path.join(outputDir, rel), temp = output + '.' + process.pid + '.partial';
     const before = probe(source), v = before.streams.find(s => s.codec_type === 'video'), a = before.streams.find(s => s.codec_type === 'audio');
     if (!v) throw new Error('Missing video stream');
-    if (fs.existsSync(output)) throw new Error('Output already exists; not overwriting');
+    if (fs.existsSync(output)) {
+      const existing = probe(output), ev = existing.streams.find(s => s.codec_type === 'video');
+      if (!ev || ev.width !== v.width || ev.height !== v.height || Math.abs(Number(existing.format.duration) - Number(before.format.duration)) > 1 || (a && (!existing.streams.some(s => s.codec_type === 'audio') || audioHash(source) !== audioHash(output)))) throw new Error('Existing output failed validation');
+      state.completed++; save(); continue;
+    }
     if (fs.existsSync(temp)) throw new Error('Partial output already exists; not overwriting');
     fs.mkdirSync(path.dirname(output), { recursive: true });
     const r = run('ffmpeg', ['-nostdin', '-n', '-v', 'error', '-i', source, '-map', '0:v:0', '-map', '0:a:0?', '-c:v', 'libx264', '-preset', 'veryfast', '-b:v', '400k', '-maxrate', '400k', '-bufsize', '800k', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', '-f', 'mp4', temp]);
