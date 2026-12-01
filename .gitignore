@@ -6,6 +6,8 @@ dist/
 optimized/
 webm-compressed/
 mp4-compatible/
+mp4-low-bitrate/
+low-bitrate-status.json
 compatible-video-status.json
 webm-compression-status.json
 video-optimization-status.json

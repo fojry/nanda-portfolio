@@ -16,6 +16,8 @@ if (!fs.existsSync(mediaRoot)) throw new Error('Compressed WebM videos are missi
 const compatibleRoot = path.join(root, 'mp4-compatible');
 const missingCompatible = walk(mediaRoot).filter(file => !fs.existsSync(path.join(compatibleRoot, file.replace(/\.webm$/i, '.mp4'))));
 if (missingCompatible.length) throw new Error(`Compatible playback videos are not ready: ${missingCompatible.length} missing.`);
+const smallerRoot = path.join(root, 'mp4-low-bitrate');
+const smallerReady = walk(mediaRoot).every(file => fs.existsSync(path.join(smallerRoot, file.replace(/\.webm$/i, '.mp4'))));
 fs.mkdirSync(output, { recursive: true });
 const manifest = Object.fromEntries(Object.entries(folders).map(([category, folder]) => [category, { category, folder, files: walk(path.join(mediaRoot, folder)) }]));
 for (const entry of Object.values(manifest)) for (const key of Object.keys(links)) {
@@ -50,5 +52,5 @@ function copyTree(dir, rel = '', filter = () => true, namespace = 'projects') {
 }
 copyTree(path.join(root, 'projects'), '', p => /\.jpg$/i.test(p));
 copyTree(mediaRoot, '', p => /\.webm$/i.test(p));
-copyTree(path.join(root, 'mp4-compatible'), '', p => /\.mp4$/i.test(p), 'playback');
+copyTree(smallerReady ? smallerRoot : compatibleRoot, '', p => /\.mp4$/i.test(p), 'playback');
 console.log('Static site prepared with compressed WebM videos.');
